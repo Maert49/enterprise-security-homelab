@@ -1,342 +1,343 @@
 # Enterprise Security Homelab
-A practical enterprise-style cybersecurity homelab built with Microsoft Hyper-V, FortiGate, Windows Server, Active Directory, Kali Linux, and Ubuntu Server.
-The purpose of this project is to design, deploy, secure, test, and document a realistic small-enterprise infrastructure while developing hands-on skills in systems administration, networking, identity management, security monitoring, incident detection, and ISO 27001 governance.
+
+A practical **enterprise-style cybersecurity homelab** built with **Microsoft Hyper-V, FortiGate, Windows Server, Active Directory, Kali Linux, Ubuntu Server, and (future) Wazuh SIEM**.
+
+The purpose of this project is to **design, deploy, secure, monitor, test, and document** a realistic enterprise infrastructure while developing hands-on experience in:
+
+- Enterprise Networking
+- Systems Administration
+- Identity & Access Management
+- Network Security
+- Security Monitoring
+- Incident Detection & Response
+- ISO 27001 Governance
+
 ---
-## Project Status
-**Current phase:** Active Directory deployment and corporate network configuration
-### Completed
-- Created the Hyper-V virtual environment
-- Deployed and configured a FortiGate virtual firewall
-- Created separate Hyper-V virtual switches
-- Configured separate corporate and sandbox networks
-- Deployed Kali Linux
-- Deployed an Ubuntu Server victim machine
-- Configured static IP addressing
-- Tested communication between virtual machines
-- Tested Internet routing through FortiGate
-- Created and tested FortiGate firewall policies
-- Created a Windows Server 2022 virtual machine
-- Configured Windows Server with a static corporate IP address
-- Installed Active Directory Domain Services
-- Installed DNS Server
-- Promoted the server to a Domain Controller
-- Created the `lab` Active Directory forest
-- Created an initial Organizational Unit structure
-### In Progress
-- Creating Active Directory users and groups
-- Configuring Group Policy Objects
-- Joining a Windows 11 workstation to the domain
-- Expanding corporate security controls
-- Improving project documentation
-### Planned
-- Deploy Wazuh SIEM
-- Install Wazuh agents on Windows and Linux systems
-- Configure centralized event collection
-- Perform attack simulations from Kali Linux
-- Detect authentication and network attacks
-- Implement vulnerability management
-- Document incident-response procedures
-- Map technical controls to ISO 27001
-- Create an asset inventory and risk register
+
+# 🚀 Project Status
+
+**Current Phase**
+
+> Active Directory Deployment & Corporate Network Configuration
+
+## ✅ Completed
+
+- [x] Created the Hyper-V virtual environment
+- [x] Deployed and configured a FortiGate virtual firewall
+- [x] Created separate Hyper-V virtual switches
+- [x] Configured separate Corporate and Sandbox networks
+- [x] Deployed Kali Linux
+- [x] Deployed Ubuntu Server
+- [x] Configured static IP addressing
+- [x] Tested communication between virtual machines
+- [x] Tested Internet routing through FortiGate
+- [x] Created and tested FortiGate firewall policies
+- [x] Created a Windows Server 2022 virtual machine
+- [x] Configured Windows Server with a static corporate IP address
+- [x] Installed Active Directory Domain Services
+- [x] Installed DNS Server
+- [x] Promoted the server to a Domain Controller
+- [x] Created the **lab** Active Directory forest
+- [x] Created the initial Organizational Unit structure
+
+## 🔄 In Progress
+
+- [ ] Creating Active Directory users
+- [ ] Creating security groups
+- [ ] Configuring Group Policy Objects
+- [ ] Joining Windows 11 to the domain
+- [ ] Expanding enterprise security controls
+- [ ] Improving documentation
+
+## 📅 Planned
+
+- [ ] Deploy Wazuh SIEM
+- [ ] Install Windows & Linux agents
+- [ ] Centralize log collection
+- [ ] Simulate cyberattacks
+- [ ] Detect authentication & network attacks
+- [ ] Implement vulnerability management
+- [ ] Incident response documentation
+- [ ] ISO 27001 control mapping
+- [ ] Asset inventory
+- [ ] Risk register
+
 ---
-## Lab Objectives
-The main objectives of this homelab are to:
+
+# 🎯 Lab Objectives
+
+The primary objectives of this homelab are to:
+
 - Build an enterprise-style virtual network
-- Implement network segmentation with FortiGate
+- Implement network segmentation using FortiGate
 - Deploy Microsoft Active Directory
 - Centralize identity and access management
-- Configure secure Windows and Linux systems
-- Implement corporate security policies with Group Policy
+- Secure Windows and Linux systems
+- Apply enterprise Group Policy
 - Deploy centralized security monitoring
 - Simulate realistic cyberattacks
 - Detect and investigate security incidents
-- Document implemented controls
-- Map technical controls to ISO 27001 requirements
+- Produce professional technical documentation
+- Map technical controls to ISO 27001
+
 ---
-## Current Architecture
 
-FortiGate connects the Hyper-V upstream network to separate test and domain networks. Kali Linux and Ubuntu Server support controlled tests. Windows Server 2022 hosts Active Directory and DNS. Organisational units separate administrators, users, workstations, groups and servers.
+# 🏗 Current Architecture
 
-## FortiGate Configuration
+FortiGate connects the upstream network to the test and domain networks. Kali Linux and Ubuntu Server are test systems. Windows Server 2022 provides directory and DNS services.
 
-The FortiGate virtual firewall currently provides:
+# 🏢 Active Directory Environment
 
-* WAN connectivity through the Hyper-V Default Switch
-* Routing between internal networks
-* Separate corporate and sandbox interfaces
-* Network Address Translation for Internet access
-* Firewall policy enforcement
-* Traffic logging
-* Controlled communication between security zones
+Windows Server 2022 hosts Active Directory Domain Services and DNS. The initial organisational units cover administration, workstations, groups, servers and users.
 
-Firewall Tests Completed
+The Domain Controller remains in the default **Domain Controllers** OU.
 
-* Confirmed Kali Linux could reach the FortiGate sandbox interface
-* Confirmed Internet connectivity through FortiGate
-* Created and tested an ICMP blocking policy
-* Verified blocked traffic using FortiGate debug output
-* Confirmed Ubuntu and Kali communication
-* Confirmed the Windows Server could reach the lab gateway
+---
 
-⸻
+# 🔥 FortiGate Configuration
 
-Virtual Machines
+Current functionality:
 
-Virtual Machine	Operating System	Role	Status
-Virtual firewall	FortiOS	Firewall and router	Operational
-Domain controller	Windows Server 2022	Active Directory and DNS	Operational
-Kali Linux	Kali Linux	Security testing workstation	Operational
-Ubuntu test system	Ubuntu Server	Vulnerable Linux server	Operational
-Windows 11 Client	Windows 11	Corporate workstation	Domain join pending
-OpenWrt Router	OpenWrt	Previous routing experiment	Available
+- WAN connectivity
+- Routing between internal networks
+- Corporate/Sandbox segmentation
+- Network Address Translation (NAT)
+- Firewall policy enforcement
+- Traffic logging
+- Controlled inter-zone communication
 
-⸻
+## Validation Tests
 
-Security Design
+- [x] Kali → FortiGate connectivity
+- [x] Internet connectivity
+- [x] ICMP blocking policy
+- [x] FortiGate debug verification
+- [x] Kali ↔ Ubuntu communication
+- [x] Windows Server → Gateway communication
 
-The lab separates business infrastructure from attack systems.
+---
 
-Corporate Zone
+# 💻 Virtual Machines
 
-The domain network contains systems that represent the production environment:
+| Virtual Machine | Operating System | Role | Status |
+|-----------------|------------------|------|--------|
+| Virtual firewall | FortiOS | Firewall & Router | ✅ Operational |
+| Domain controller | Windows Server 2022 | AD & DNS | ✅ Operational |
+| Kali Linux | Kali Linux | Security Workstation | ✅ Operational |
+| Ubuntu test system | Ubuntu Server | Linux Test Server | ✅ Operational |
+| Windows 11 Client | Windows 11 | Corporate Workstation | 🚧 Domain Join Pending |
+| OpenWrt Router | OpenWrt | Previous Routing Experiment | Available |
 
-* Domain Controllers
-* Windows workstations
-* Corporate servers
-* Administrative systems
-* Future monitoring infrastructure
+---
 
-Sandbox Zone
+# 🛡 Security Design
 
-The Sandbox network contains systems used for controlled security testing:
+## Corporate Zone
 
-* Kali Linux
-* Ubuntu victim systems
-* Vulnerable applications
-* Future intentionally vulnerable machines
+Production-like infrastructure:
 
-The two zones are connected through FortiGate, allowing communication to be explicitly permitted, denied, monitored, and logged.
+- Domain Controllers
+- Windows workstations
+- Corporate servers
+- Administrative systems
+- Future Wazuh infrastructure
 
-⸻
+## Sandbox Zone
 
-Project Roadmap
+Controlled attack environment:
 
-Phase 1 — Virtual Infrastructure
+- Kali Linux
+- Ubuntu systems
+- Vulnerable applications
+- Future intentionally vulnerable machines
 
-* Enable Hyper-V
-* Create virtual switches
-* Deploy FortiGate
-* Deploy Kali Linux
-* Deploy Ubuntu Server
-* Configure internal addressing
-* Validate network connectivity
+FortiGate applies policy to traffic routed through it.
 
-Phase 2 — Network Security
+---
 
-* Configure FortiGate interfaces
-* Configure sandbox routing
-* Configure corporate routing
-* Create Internet access policies
-* Test firewall deny rules
-* Verify blocked traffic using FortiGate logs
-* Create refined inter-zone policies
-* Configure administrative access restrictions
-* Configure additional logging and alerts
+# 🗺 Project Roadmap
 
-Phase 3 — Active Directory
+<details>
+<summary><strong>Phase 1 — Virtual Infrastructure</strong></summary>
 
-* Deploy Windows Server 2022
-* Configure static addressing
-* Assign a server name
-* Install Active Directory Domain Services
-* Install DNS
-* Create the lab forest
-* Create the initial OU structure
-* Create corporate users
-* Create administrative accounts
-* Create security groups
-* Join Windows 11 to the domain
-* Configure Group Policy Objects
-* Implement account and authentication policies
+- Hyper-V
+- Virtual switches
+- FortiGate
+- Kali Linux
+- Ubuntu Server
+- Internal addressing
+- Connectivity validation
 
-Phase 4 — Security Hardening
+</details>
 
-* Apply Windows security baselines
-* Configure Microsoft Defender
-* Configure Windows Firewall
-* Restrict local administrator privileges
-* Configure account lockout
-* Configure password policies
-* Enable advanced audit policies
-* Harden Linux systems
-* Document hardening decisions
+<details>
+<summary><strong>Phase 2 — Network Security</strong></summary>
 
-Phase 5 — Wazuh SIEM
+- FortiGate interfaces
+- Routing
+- Internet policies
+- Firewall testing
+- Logging
+- Inter-zone policies
 
-* Deploy Wazuh Manager
-* Deploy Wazuh Indexer
-* Deploy Wazuh Dashboard
-* Install Windows agents
-* Install Linux agents
-* Collect Active Directory logs
-* Collect FortiGate logs
-* Configure alerts and dashboards
+</details>
 
-Phase 6 — Attack and Detection
+<details>
+<summary><strong>Phase 3 — Active Directory</strong></summary>
 
-* Simulate failed authentication attempts
-* Simulate SSH brute-force activity
-* Test network reconnaissance
-* Test suspicious PowerShell activity
-* Detect privilege escalation
-* Detect lateral movement
-* Document incident timelines
-* Create incident-response reports
+- Windows Server
+- Active Directory
+- DNS
+- Domain Controller
+- Users
+- Groups
+- Group Policy
+- Windows 11 Domain Join
 
-Phase 7 — ISO 27001 Governance
+</details>
 
-* Define the ISMS scope
-* Create an asset inventory
-* Create an asset-classification policy
-* Create a risk register
-* Create a Statement of Applicability
-* Map lab controls to ISO 27001 Annex A
-* Create security objectives
-* Create incident-management procedures
-* Record evidence of implemented controls
+<details>
+<summary><strong>Phase 4 — Security Hardening</strong></summary>
 
-⸻
+- Windows Security Baselines
+- Defender
+- Firewall
+- Password Policy
+- Audit Policy
+- Linux Hardening
 
-Planned Repository Structure
+</details>
 
+<details>
+<summary><strong>Phase 5 — Wazuh SIEM</strong></summary>
+
+- Wazuh Manager
+- Indexer
+- Dashboard
+- Agents
+- AD Logs
+- FortiGate Logs
+- Alerts
+
+</details>
+
+<details>
+<summary><strong>Phase 6 — Attack & Detection</strong></summary>
+
+- Authentication attacks
+- SSH brute-force
+- PowerShell abuse
+- Privilege escalation
+- Lateral movement
+- Incident reports
+
+</details>
+
+<details>
+<summary><strong>Phase 7 — ISO 27001 Governance</strong></summary>
+
+- ISMS Scope
+- Asset Inventory
+- Risk Register
+- Statement of Applicability
+- Security Objectives
+- Incident Management
+
+</details>
+
+---
+
+# 📁 Planned Repository Structure
+
+```text
 enterprise-security-homelab/
+│
 ├── README.md
 ├── docs/
 │   ├── architecture/
-│   │   ├── network-architecture.md
-│   │   ├── ip-addressing-plan.md
-│   │   └── virtual-machine-inventory.md
 │   ├── fortigate/
-│   │   ├── interface-configuration.md
-│   │   ├── firewall-policies.md
-│   │   └── validation-tests.md
 │   ├── active-directory/
-│   │   ├── domain-deployment.md
-│   │   ├── organizational-units.md
-│   │   ├── users-and-groups.md
-│   │   └── group-policy.md
 │   ├── wazuh/
-│   │   ├── deployment.md
-│   │   ├── agent-configuration.md
-│   │   └── detection-use-cases.md
 │   ├── attack-simulations/
-│   │   ├── reconnaissance.md
-│   │   ├── authentication-attacks.md
-│   │   └── incident-analysis.md
 │   └── iso27001/
-│       ├── scope.md
-│       ├── information-security-policy.md
-│       ├── risk-register.md
-│       └── statement-of-applicability.md
+│
 ├── diagrams/
 ├── screenshots/
 ├── scripts/
 └── templates/
+```
 
-⸻
+---
 
-Documentation
+# 📚 Documentation
 
-Detailed documentation will be added progressively:
+| Document | Status |
+|-----------|--------|
+| Network Architecture | 🚧 |
+| IP Addressing | 🚧 |
+| FortiGate | 🚧 |
+| Active Directory | 🚧 |
+| Group Policy | 🚧 |
+| Wazuh | ⏳ |
+| Attack Simulations | ⏳ |
+| ISO 27001 | ⏳ |
 
-* Network Architecture
-* IP Addressing Plan
-* Virtual Machine Inventory
-* FortiGate Interface Configuration
-* FortiGate Firewall Policies
-* Active Directory Deployment
-* Active Directory OU Structure
-* Users and Security Groups
-* Group Policy Configuration
-* Wazuh Deployment
-* Attack Simulations
-* ISO 27001 Documentation
+Documentation will be progressively expanded throughout the project.
 
-Some links will become active as the corresponding documentation is created.
+---
 
-⸻
+# 🧠 Current and planned areas of study
 
-Current and planned areas of study
+| Infrastructure | Security | Governance |
+|---------------|----------|------------|
+| Hyper-V | FortiGate | ISO 27001 |
+| Windows Server | Wazuh | Risk Management |
+| Active Directory | SIEM | Security Documentation |
+| DNS | Detection Engineering | Security Policies |
+| Linux | Incident Response | Git & GitHub |
+| Networking | Vulnerability Management | Professional Documentation |
 
-* Microsoft Hyper-V
-* Windows Server 2022
-* Active Directory Domain Services
-* DNS
-* Group Policy
-* Windows administration
-* FortiGate firewall administration
-* Network segmentation
-* Routing and NAT
-* Firewall policy design
-* Kali Linux
-* Ubuntu Server
-* Linux administration
-* Network troubleshooting
-* Nmap
-* SSH
-* Web-server deployment
-* Security monitoring
-* SIEM architecture
-* Incident detection
-* Incident response
-* Vulnerability management
-* Security documentation
-* ISO 27001
-* Git and GitHub
+---
 
-⸻
+# 🔒 Security & Privacy
 
-Security and Privacy
+> [!IMPORTANT]
+> This repository is public.
 
-This repository is public.
+The following information will **never** be committed:
 
-The following information will never be committed:
+- Passwords
+- DSRM recovery passwords
+- API keys
+- Private keys
+- Authentication tokens
+- Licence keys
+- Sensitive configuration backups
+- Personal information
 
-* Passwords
-* DSRM recovery passwords
-* API keys
-* Private keys
-* Licence keys
-* Authentication tokens
-* Sensitive configuration backups
-* Personal information
-* Private IP information from unrelated environments
+All screenshots and configuration examples are reviewed and sanitized before publication.
 
-Screenshots will be reviewed and redacted before being uploaded.
+---
 
-Configuration examples will use sanitized values where necessary.
+# 🎓 Learning Outcomes
 
-⸻
+By completing this project I aim to demonstrate the ability to:
 
-Learning Outcomes
+- Design an enterprise network
+- Deploy Active Directory
+- Configure Windows and Linux infrastructure
+- Administer a FortiGate firewall
+- Implement enterprise identity management
+- Configure centralized security monitoring
+- Detect and investigate cyberattacks
+- Document security controls professionally
+- Map technical controls to ISO 27001
+- Communicate technical work clearly
 
-By completing this project, I aim to demonstrate that I can:
+---
 
-* Design a segmented enterprise network
-* Deploy and manage Active Directory
-* Configure Windows and Linux infrastructure
-* Administer a next-generation firewall
-* Implement identity and access controls
-* Configure centralized security monitoring
-* Simulate and investigate security incidents
-* Document technical and governance controls
-* Relate practical security controls to ISO 27001
-* Communicate technical work clearly through professional documentation
+# ⚠ Disclaimer
 
-⸻
-
-Disclaimer
-
-This lab is intended solely for education, cybersecurity training, and authorized testing.
+This homelab is intended **solely for education, cybersecurity training, and authorized testing**.
 
 All attack simulations are performed inside an isolated virtual environment owned and controlled by the project author.
